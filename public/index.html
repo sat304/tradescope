@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="過去の類似不動産取引と売出価格を比較する価格分析ツール"><title>TradeScope | 不動産価格比較</title><link rel="stylesheet" href="./property.css"></head>
+<body>
+<header class="topbar"><a href="./" class="brand"><span class="brandmark"><i></i><i></i><i></i></span>Trade<span>Scope</span></a><nav><a href="#analysis">価格比較</a><a href="#method">分析方法</a><a href="https://www.reinfolib.mlit.go.jp/" target="_blank" rel="noopener">データ出典 ↗</a></nav><span class="data-status" id="dataset-status">読み込み中</span></header>
+<main>
+<section class="intro"><div><h1>その売出価格、<br class="mobile-break">相場と比べてどう？</h1><p>過去に実際に取引された類似物件と、検討中の売出価格を比較。</p></div><div class="intro-mark"><span>¥</span><div><strong>売出価格 × 取引実績</strong><small>データから価格差を確認</small></div></div></section>
+<div class="demo-notice" id="data-notice" role="status">データを読み込んでいます。</div>
+<section id="analysis" class="workspace">
+<form id="property-form" class="panel input-panel"><div class="panel-title"><h2>物件条件</h2><button type="button" class="text-button" id="reset">リセット</button></div>
+<label>物件タイプ</label><div class="type-tabs" role="group" aria-label="物件タイプ"><button type="button" data-type="house" class="active" aria-pressed="true">戸建て</button><button type="button" data-type="condo" aria-pressed="false">マンション</button><button type="button" data-type="land" aria-pressed="false">土地</button></div>
+<label for="city">市区町村</label><select id="city" required></select>
+<label for="district">地区</label><select id="district" required></select>
+<label for="asking">売出価格</label><div class="field"><input id="asking" type="number" min="1" max="10000000" step="1" value="3000" required><span>万円</span></div>
+<label for="area" id="area-label">土地面積</label><div class="field"><input id="area" type="number" min="1" max="100000" step="1" value="175" required><span>m²</span></div>
+<div id="building-field"><label for="building">延床面積</label><div class="field"><input id="building" type="number" min="1" max="100000" step="1" value="110" required><span>m²</span></div></div>
+<div id="age-field"><label for="built">建築年</label><div class="field"><input id="built" type="number" min="1900" max="2026" step="1" value="2005" required><span>年</span></div></div>
+<label for="years">比較する期間</label><select id="years"><option value="3">直近3年相当</option><option value="5">直近5年相当</option></select>
+<button type="submit" class="primary" id="analyze">類似取引と比較する <span>→</span></button><p class="form-note">入力した売出価格・面積などはサーバーへ送信しません。</p></form>
+<div class="results">
+<section class="panel report" id="report"><div class="panel-title"><div><h2>価格比較</h2><p id="report-location" class="muted"></p></div><span id="report-badge" class="pill"></span></div>
+<div id="empty" class="empty" hidden></div><div id="report-content"><div class="price-comparison"><div class="metric"><span>入力した売出価格</span><strong id="asking-price"></strong></div><div class="metric reference"><span id="ref-label">類似取引価格の中央値</span><strong id="median-price"></strong></div></div><div class="difference" id="difference"><div><span>中央値との差</span><strong id="gap"></strong></div><span id="gap-percent"></span></div>
+<div class="range"><div><span>類似取引の中央50%の価格帯</span><strong id="price-range"></strong></div><span class="muted" id="match-summary"></span></div>
+<div class="chart-heading"><h3 id="chart-title">類似取引価格の分布</h3><span><b class="legend-dot"></b>類似取引 <b class="legend-line"></b> 売出価格</span></div>
+<div class="histogram" id="histogram" role="img" aria-label="価格分布"></div><div class="chart-axis" id="chart-axis"></div>
+<p class="method-note" id="chart-note"></p></div></section>
+<section class="panel transaction-panel"><div class="panel-title"><div><h2>条件の近い取引例</h2><p class="muted" id="match-caption"></p></div><button id="download" class="secondary" type="button">CSV出力</button></div>
+<div class="table-scroll"><table><thead><tr><th>地区・取引時期</th><th>面積</th><th>建築年</th><th>取引価格</th></tr></thead><tbody id="transactions"></tbody></table></div></section>
+</div></section>
+<section class="panel methodology" id="method"><h2>分析方法とデータについて</h2><div class="method-grid"><div><h3>類似物件の抽出</h3><p>同じ市区町村・物件種別から、面積±30%、建築年±10年を条件に抽出。戸建ては土地面積と延床面積の両方を比較します。</p></div><div><h3>価格帯の計算</h3><p>戸建ては実際の取引総額の中央値、土地・マンションは面積補正後の中央値を表示。5件未満の場合は価格推定を行いません。</p></div><div><h3>価格の限界</h3><p>取引価格は個別事情や状態で変動し、売出価格や不動産鑑定額とは異なります。過去の統計を使った参考比較です。</p></div></div><p class="source" id="source-text"></p><a href="https://www.reinfolib.mlit.go.jp/help/apiManual/xit001/" target="_blank" rel="noopener">国土交通省 不動産情報ライブラリ（API仕様） ↗</a></section>
+<footer><span>TradeScope</span><span>不動産価格比較ツール</span></footer></main><script type="module" src="./property-app.js"></script></body></html>

@@ -1,0 +1,216 @@
+{
+  "note": "全日本コーヒー協会「コーヒー生豆の国別輸入数量及び価格の推移（平成27〜令和6）」総括表。2020〜2024年の6か国の実績（2024年は確々報）。全世界の総計ではありません。",
+  "source": "https://coffee.ajca.or.jp/pdf/data7-import-gc2024.pdf",
+  "rows": [
+    {
+      "product": "コーヒー生豆",
+      "year": 2020,
+      "country": "ブラジル",
+      "quantity": 116815903,
+      "value": 32450627000
+    },
+    {
+      "product": "コーヒー生豆",
+      "year": 2021,
+      "country": "ブラジル",
+      "quantity": 146242866,
+      "value": 44548497000
+    },
+    {
+      "product": "コーヒー生豆",
+      "year": 2022,
+      "country": "ブラジル",
+      "quantity": 112032135,
+      "value": 57099111000
+    },
+    {
+      "product": "コーヒー生豆",
+      "year": 2023,
+      "country": "ブラジル",
+      "quantity": 124473316,
+      "value": 67282969000
+    },
+    {
+      "product": "コーヒー生豆",
+      "year": 2024,
+      "country": "ブラジル",
+      "quantity": 130209567,
+      "value": 80077662000
+    },
+    {
+      "product": "コーヒー生豆",
+      "year": 2020,
+      "country": "ベトナム",
+      "quantity": 100311156,
+      "value": 17566844000
+    },
+    {
+      "product": "コーヒー生豆",
+      "year": 2021,
+      "country": "ベトナム",
+      "quantity": 100324550,
+      "value": 19431267000
+    },
+    {
+      "product": "コーヒー生豆",
+      "year": 2022,
+      "country": "ベトナム",
+      "quantity": 105728194,
+      "value": 29626269000
+    },
+    {
+      "product": "コーヒー生豆",
+      "year": 2023,
+      "country": "ベトナム",
+      "quantity": 99095606,
+      "value": 33811571000
+    },
+    {
+      "product": "コーヒー生豆",
+      "year": 2024,
+      "country": "ベトナム",
+      "quantity": 97330528,
+      "value": 53734668000
+    },
+    {
+      "product": "コーヒー生豆",
+      "year": 2020,
+      "country": "コロンビア",
+      "quantity": 60430425,
+      "value": 22601717000
+    },
+    {
+      "product": "コーヒー生豆",
+      "year": 2021,
+      "country": "コロンビア",
+      "quantity": 47669808,
+      "value": 22709297000
+    },
+    {
+      "product": "コーヒー生豆",
+      "year": 2022,
+      "country": "コロンビア",
+      "quantity": 47159039,
+      "value": 39378270000
+    },
+    {
+      "product": "コーヒー生豆",
+      "year": 2023,
+      "country": "コロンビア",
+      "quantity": 34031280,
+      "value": 26012970000
+    },
+    {
+      "product": "コーヒー生豆",
+      "year": 2024,
+      "country": "コロンビア",
+      "quantity": 35857578,
+      "value": 28337984000
+    },
+    {
+      "product": "コーヒー生豆",
+      "year": 2020,
+      "country": "インドネシア",
+      "quantity": 23433607,
+      "value": 6274960000
+    },
+    {
+      "product": "コーヒー生豆",
+      "year": 2021,
+      "country": "インドネシア",
+      "quantity": 24882387,
+      "value": 6917426000
+    },
+    {
+      "product": "コーヒー生豆",
+      "year": 2022,
+      "country": "インドネシア",
+      "quantity": 19412824,
+      "value": 8330545000
+    },
+    {
+      "product": "コーヒー生豆",
+      "year": 2023,
+      "country": "インドネシア",
+      "quantity": 16185230,
+      "value": 9455787000
+    },
+    {
+      "product": "コーヒー生豆",
+      "year": 2024,
+      "country": "インドネシア",
+      "quantity": 16396018,
+      "value": 14226880000
+    },
+    {
+      "product": "コーヒー生豆",
+      "year": 2020,
+      "country": "ペルー",
+      "quantity": 4745822,
+      "value": 1569687000
+    },
+    {
+      "product": "コーヒー生豆",
+      "year": 2021,
+      "country": "ペルー",
+      "quantity": 2520862,
+      "value": 1103113000
+    },
+    {
+      "product": "コーヒー生豆",
+      "year": 2022,
+      "country": "ペルー",
+      "quantity": 6032356,
+      "value": 4638006000
+    },
+    {
+      "product": "コーヒー生豆",
+      "year": 2023,
+      "country": "ペルー",
+      "quantity": 3536735,
+      "value": 2683822000
+    },
+    {
+      "product": "コーヒー生豆",
+      "year": 2024,
+      "country": "ペルー",
+      "quantity": 5174954,
+      "value": 4211233000
+    },
+    {
+      "product": "コーヒー生豆",
+      "year": 2020,
+      "country": "ラオス",
+      "quantity": 1835867,
+      "value": 578721000
+    },
+    {
+      "product": "コーヒー生豆",
+      "year": 2021,
+      "country": "ラオス",
+      "quantity": 3693343,
+      "value": 1376812000
+    },
+    {
+      "product": "コーヒー生豆",
+      "year": 2022,
+      "country": "ラオス",
+      "quantity": 3587842,
+      "value": 2351670000
+    },
+    {
+      "product": "コーヒー生豆",
+      "year": 2023,
+      "country": "ラオス",
+      "quantity": 2121431,
+      "value": 1418719000
+    },
+    {
+      "product": "コーヒー生豆",
+      "year": 2024,
+      "country": "ラオス",
+      "quantity": 1587599,
+      "value": 1259719000
+    }
+  ]
+}

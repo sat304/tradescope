@@ -1,0 +1,35 @@
+name: Trade statistics refresh
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 2 * * 1,5'
+permissions:
+  contents: read
+concurrency:
+  group: tradescope-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm test
+      - run: npm run sync:trade
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trade-statistics-and-read-model
+          path: |
+            data/runs/
+            public/trade-data.json
+          retention-days: 7
+      - name: Deploy validated assets to Cloudflare Pages
+        if: ${{ vars.CLOUDFLARE_PAGES_PROJECT != '' }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PROJECT: ${{ vars.CLOUDFLARE_PAGES_PROJECT }}
+        run: npx --yes wrangler@4 pages deploy public --project-name "$PROJECT" --branch "$GITHUB_REF_NAME"

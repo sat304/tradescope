@@ -17,7 +17,9 @@ Node.js 24以上を推奨。
 
 [野菜価格の更新ワークフロー](.github/workflows/vegetable-refresh.yml)は毎週火曜17時23分（日本時間）に起動する。GitHub Actionsの画面から手動実行もできる。農林水産省の調査ページからExcelを取得し、表の構成と過去の収録週を検証してから配信用JSONを作る。公表の遅れがある場合はその時点の最新公表週を表示する。
 
-GitHub Actionsは、検証済みの `public/vegetable-data.json` に差分がある場合だけ、既定ブランチにコミットする。GitHubに連携済みのCloudflare Workers Buildsは、その更新に合わせて `yasaitanken` Workerを配信する。手動確認は既定ブランチで **Vegetable price refresh** を実行する。ワークフローが[公開中のWorker](https://yasaitanken.mokkodev.workers.dev/)のJSONとプライバシーポリシーを確認する。
+GitHub Actionsは、検証済みの `public/vegetable-data.json` に差分がある場合だけ既定ブランチにコミットし、そのデータで `yasaitanken` Workerを配信する。CloudflareのGit連携によるビルドも、同じコミット済みデータを使う。
+
+GitHub ActionsのSecretsに、対象アカウントの `CLOUDFLARE_ACCOUNT_ID` とWorkers配信用の `CLOUDFLARE_API_TOKEN` を登録する。手動更新は既定ブランチで **Vegetable price refresh** を実行する。ワークフローが[公開中のWorker](https://yasaitanken.mokkodev.workers.dev/)のJSONとプライバシーポリシーを確認する。手動実行で `validate_only` を選ぶと、Workerへの接続とビルドを確認できる。
 
 更新前に公開中のデータを照合する。取得や検証に失敗した場合はデータをコミットしない。生成したサイト一式はGitHub Actionsの成果物として保存する。
 

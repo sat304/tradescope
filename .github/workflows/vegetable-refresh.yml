@@ -18,37 +18,60 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
-      PROJECT: ${{ vars.CLOUDFLARE_VEGETABLE_PAGES_PROJECT }}
+      SITE_URL: https://yasaitanken.mokkodev.workers.dev
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Check Pages project and stage the vegetable site
-        run: |
-          if [[ -n "$PROJECT" && ! "$PROJECT" =~ ^[a-z0-9][a-z0-9-]*$ ]]; then
-            echo "Set CLOUDFLARE_VEGETABLE_PAGES_PROJECT to a valid Pages project name." >&2
-            exit 1
-          fi
-          mkdir -p vegetable-site
-          cp public/index.html public/vegetables.html public/vegetables.css public/vegetables.js public/vegetable-model.js vegetable-site/
+      - run: npm test
+      - run: npm run build:vegetables
       - name: Download and validate official prices
         shell: pwsh
         run: |
-          $options = @{ OutputPath = 'vegetable-site/vegetable-data.json' }
-          if ($env:PROJECT) {
-            $options.PublishedUrl = "https://$($env:PROJECT).pages.dev/vegetable-data.json"
-          }
-          ./scripts/sync-vegetables.ps1 @options
+          ./scripts/sync-vegetables.ps1 -OutputPath 'vegetable-site/vegetable-data.json' -PublishedUrl "$env:SITE_URL/vegetable-data.json"
       - uses: actions/upload-artifact@v4
         with:
           name: vegetable-site
           path: vegetable-site/
           retention-days: 14
           if-no-files-found: error
-      - name: Deploy the validated site to Cloudflare Pages
-        if: env.PROJECT != ''
+      - name: Deploy the validated site to Cloudflare Workers
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: npx --yes wrangler@4 pages deploy vegetable-site --project-name "$PROJECT" --branch "$GITHUB_REF_NAME"
+        run: |
+          if [[ -z "$CLOUDFLARE_API_TOKEN" || -z "$CLOUDFLARE_ACCOUNT_ID" ]]; then
+            echo "::error::Set CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID for the existing yasaitanken Worker."
+            exit 1
+          fi
+          npx --yes wrangler@4 deployments list --config wrangler.jsonc --json >/dev/null
+          npx --yes wrangler@4 deploy --config wrangler.jsonc
+      - name: Verify the public Worker
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import { readFile } from 'node:fs/promises';
+          import { setTimeout } from 'node:timers/promises';
+
+          const data = await readFile('vegetable-site/vegetable-data.json', 'utf8');
+          for (let attempt = 0; ; attempt++) {
+            try {
+              const marker = Date.now();
+              const [prices, home, privacy] = await Promise.all(
+                ['/vegetable-data.json', '/', '/privacy'].map((path) =>
+                  fetch(`${process.env.SITE_URL}${path}?check=${marker}`, { signal: AbortSignal.timeout(10_000) }),
+                ),
+              );
+              assert.ok(prices.ok && home.ok && privacy.ok, 'The public Worker returned an HTTP error.');
+              assert.equal((await prices.text()).trim(), data.trim(), 'The public data differs from the verified download.');
+              assert.match(await home.text(), /href="\.\/privacy\.html"/);
+              assert.match(await privacy.text(), /mokko\.dev@gmail\.com/);
+              console.log(`Verified public data through ${JSON.parse(data).weeks.at(-1).date} and the privacy policy.`);
+              break;
+            } catch (error) {
+              if (attempt === 5) throw error;
+              await setTimeout(5000);
+            }
+          }
+          NODE

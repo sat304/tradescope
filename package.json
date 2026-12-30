@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "build:vegetables": "node scripts/build-vegetables.mjs",
     "dev": "node scripts/server.mjs",
     "test": "node --test",
     "update": "node scripts/update.mjs",

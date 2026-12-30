@@ -7,7 +7,7 @@ TradeScopeは、スーパーで子どもとおうちの人が一緒に野菜の�
 - 主な画面は日本語。子どもが読める言葉と大きなタップ領域を使う。
 - 農林水産省「食品価格動向調査（野菜）」の週次小売価格を100gあたりで表示する。全国平均、調査週、税込、特売除外を伝える。欠測週を推定値で埋めない。
 - 子どもの名前や店舗名などの情報を入力する必要はない。
-- JavaScript ES Modules、HTML/CSS、PowerShell 7。追加npm依存なし。公開はCloudflare Pages、週次更新はGitHub Actions。
+- JavaScript ES Modules、HTML/CSS、PowerShell 7。追加npm依存なし。公開はCloudflare Workersの静的アセット、週次更新はGitHub Actions。
 - 旧貿易統計は維持資料に限定する。公開用にステージするのは野菜アプリのファイルだけ。
 
 ## 作業と検証

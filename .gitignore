@@ -3,5 +3,6 @@ data/
 public/trade-data.json
 public/trade-data.json.*.tmp
 .wrangler/
+vegetable-site/
 .dev.vars
 .env

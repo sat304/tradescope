@@ -1,0 +1,11 @@
+{
+  "name": "yasaitanken",
+  "compatibility_date": "2026-12-30",
+  "workers_dev": true,
+  "build": {
+    "command": "npm run build:vegetables"
+  },
+  "assets": {
+    "directory": "./vegetable-site"
+  }
+}

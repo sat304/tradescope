@@ -105,11 +105,10 @@ try {
     Assert-History $seed $prices
     if ($PublishedUrl) {
         $published = Invoke-WebRequest -Uri $PublishedUrl -TimeoutSec 30 -SkipHttpErrorCheck -MaximumRedirection 0
-        if ($published.StatusCode -eq 200) {
-            Assert-History ($published.Content | ConvertFrom-Json) $prices
-        } elseif ($published.StatusCode -ne 404) {
+        if ($published.StatusCode -ne 200) {
             throw "Could not verify the deployed dataset: HTTP $($published.StatusCode)"
         }
+        Assert-History ($published.Content | ConvertFrom-Json) $prices
     }
     $weeks = foreach ($date in $dates) {
         $priceArray = $prices[$date]

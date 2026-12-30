@@ -5,4 +5,3 @@ public/trade-data.json.*.tmp
 .wrangler/
 .dev.vars
 .env
-public/property-data/

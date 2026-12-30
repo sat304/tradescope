@@ -6,7 +6,6 @@
     "dev": "node scripts/server.mjs",
     "test": "node --test",
     "update": "node scripts/update.mjs",
-    "sync:trade": "node scripts/trade/sync.mjs",
-    "sync:property": "node scripts/property/sync.mjs"
+    "sync:trade": "node scripts/trade/sync.mjs"
   }
 }

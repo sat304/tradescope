@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#fff8e9">
-  <meta name="description" content="スーパーで親子で遊べる、野菜のねだんクイズ。おうちの人と予想して、見つけた値札を全国の相場とくらべよう。">
+  <meta name="description" content="スーパーで親子で見られる野菜の値段。野菜をえらぶと、ここ3か月の全国の小売価格がわかります。">
   <title>やさいのねだん探検 | TradeScope</title>
   <link rel="stylesheet" href="./vegetables.css">
   <script type="module" src="./vegetables.js"></script>
@@ -17,76 +17,57 @@
     </header>
     <p id="load-status" role="status">ねだんを読みこみ中…</p>
     <noscript>このページを使うにはJavaScriptをオンにしてください。</noscript>
-    <div id="game" hidden>
-      <ol class="steps" aria-label="探検の流れ">
-        <li aria-current="step">えらぶ</li>
-        <li>よそう</li>
-        <li>くらべる</li>
-      </ol>
 
+    <div id="dashboard" hidden>
       <section id="choose" aria-labelledby="choose-title">
         <div class="hero">
           <div class="hero-message">
             <h1 id="choose-title" tabindex="-1">やさいの<br>ねだん探検</h1>
-            <p>おうちの人と、スーパーの<br>ねだんを調べてみよう！</p>
+            <p>このごろ、やすくなった？<br>やさいをえらんで見てみよう。</p>
           </div>
           <div class="hero-art" aria-hidden="true"><span>🥕</span><span>🍅</span><span>🥬</span></div>
         </div>
-        <h2 class="picker-title">どのやさいを見つけた？</h2>
+        <h2 class="picker-title">どのやさいのねだんを見る？</h2>
         <div id="vegetable-picker" class="picker"></div>
-        <button type="button" class="text-button practice" id="practice">お店に行く前に、見本で練習する</button>
       </section>
 
-      <section id="guess" aria-labelledby="guess-title" hidden>
-        <button type="button" class="text-button back" id="change-item">← やさいをえらび直す</button>
-        <div class="card">
-          <div id="selected-icon" class="selected-icon" aria-hidden="true"></div>
-          <h2 id="guess-title" tabindex="-1"></h2>
-          <p>全国のスーパーの平均とくらべて、どうかな？</p>
-          <form id="price-form">
-            <fieldset class="predictions">
-              <legend>見つけたねだんを予想しよう</legend>
-              <div class="choices">
-                <label><input type="radio" name="prediction" value="lower" required><span>やすい</span></label>
-                <label><input type="radio" name="prediction" value="similar"><span>同じくらい</span></label>
-                <label><input type="radio" name="prediction" value="higher"><span>たかい</span></label>
-              </div>
-            </fieldset>
-            <div class="tag-fields">
-              <label for="weight">重さ <span class="input-unit"><input id="weight" name="weight" type="number" inputmode="numeric" min="1" max="100000" step="1" placeholder="400" required><span>g</span></span></label>
-              <label for="tag-price">税込のねだん <span class="input-unit"><input id="tag-price" name="price" type="number" inputmode="numeric" min="1" max="1000000" step="1" placeholder="198" required><span>円</span></span></label>
-            </div>
-            <p class="tip" id="weight-tip">重さと値段は、同じ袋やパックの表示を見よう。</p>
-            <details class="help"><summary>重さがわからないとき</summary><p>おうちの人と袋の表示をさがしてみよう。見つからなかったら、重さが書いてあるやさいで試してね。</p></details>
-            <button type="submit" class="primary">答えを見る <span aria-hidden="true">→</span></button>
-          </form>
+      <section id="details" aria-labelledby="vegetable-title" hidden>
+        <button class="back" type="button" id="back">← やさいをえらぶ</button>
+        <div class="headline">
+          <span id="selected-icon" class="selected-icon" aria-hidden="true"></span>
+          <h2 id="vegetable-title" tabindex="-1"></h2>
         </div>
-      </section>
-
-      <section id="result" aria-labelledby="result-title" hidden>
-        <div class="card result-card">
-          <p id="prediction-feedback" class="feedback"></p>
-          <h2 id="result-title" tabindex="-1"></h2>
-          <p id="difference"></p>
-          <dl id="price-comparison" class="prices"></dl>
-          <details class="help" id="recent-prices">
-            <summary>前の週はいくらだった？</summary>
-            <ul id="history"></ul>
-          </details>
+        <p id="insight" class="insight"></p>
+        <p id="no-price" class="empty" hidden>ここ3か月のねだんは、まだ出ていないよ。</p>
+        <div id="trend">
+          <dl class="prices" id="prices"></dl>
+          <figure class="chart">
+            <figcaption>
+              <strong>ここ3か月のねだん</strong>
+              <span>全国の平均 · 100gあたり</span>
+            </figcaption>
+            <canvas id="price-chart" height="200" role="img"></canvas>
+            <details id="weekly-data">
+              <summary>週ごとのねだんを見る</summary>
+              <table aria-label="週ごとの全国小売価格">
+                <thead><tr><th scope="col">調べた週</th><th scope="col">100gあたり</th></tr></thead>
+                <tbody id="price-history"></tbody>
+              </table>
+            </details>
+          </figure>
         </div>
-        <aside class="conversation">
-          <h3>おうちの人と話そう</h3>
-          <p>今日はどうしてこのねだんかな？ 来週も見つけたら、またくらべてみよう。</p>
-        </aside>
-        <button type="button" class="primary" id="next-item">次のやさいをさがす <span aria-hidden="true">→</span></button>
-        <button type="button" class="text-button practice" id="retry">同じやさいで入力し直す</button>
+        <details id="year-comparison" class="year-comparison">
+          <summary>去年の今ごろは？</summary>
+          <p id="year-insight"></p>
+          <dl id="year-prices" class="prices"></dl>
+        </details>
       </section>
     </div>
+
     <footer>
       <details>
         <summary>おうちの方へ・データの出典</summary>
-        <p>農林水産省の全国470店舗を対象にした税込小売価格（特売を除く）を使っています。お店で見つけた価格と全国平均を同じ重さに換算し、差が5％以内なら「同じくらい」と表示しています。平年相場は同省が公表する平年比から求めた概算です。価格比較はTradeScopeが作成しています。</p>
-        <p>入力内容はブラウザ内で計算します。</p>
+        <p>農林水産省が全国の量販店を対象に調べた、税込の平均小売価格です。特売は含みません。1kgあたりの公表値をTradeScopeが100gあたりに換算しています。約1か月前との比較には28日前に近い調査週を、去年との比較には前年の同じ日付に近い調査週を使っています。</p>
         <p><a href="https://www.maff.go.jp/j/zyukyu/anpo/kouri/k_yasai/h22index.html">農林水産省「食品価格動向調査（野菜）」</a> · <a id="source-workbook" href="https://www.maff.go.jp/j/zyukyu/anpo/kouri/k_yasai/attach/xls/h22index-219.xlsx">価格データ（Excel）</a></p>
       </details>
     </footer>
